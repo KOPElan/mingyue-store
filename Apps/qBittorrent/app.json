@@ -1,0 +1,27 @@
+{
+  "id": "qbittorrent",
+  "name": {
+    "en_us": "qBittorrent",
+    "zh_cn": "qBittorrent 下载器"
+  },
+  "tagline": {
+    "en_us": "Fast and lightweight BitTorrent client",
+    "zh_cn": "轻量高效的 BT/PT 离线下载工具"
+  },
+  "description": {
+    "en_us": "A feature-rich, open-source BitTorrent client with a clean Web UI for remote downloads.",
+    "zh_cn": "开源老牌 BT/PT 下载客户端，支持 Web 远程管理、RSS 订阅与下载速率限制。"
+  },
+  "category": "Downloader",
+  "version": "latest",
+  "developer": "qBittorrent",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/qbittorrent.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "8080",
+  "index_path": "/"
+}

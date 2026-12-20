@@ -1,0 +1,27 @@
+{
+  "id": "uptime-kuma",
+  "name": {
+    "en_us": "Uptime Kuma",
+    "zh_cn": "Uptime Kuma 监控"
+  },
+  "tagline": {
+    "en_us": "Fancy self-hosted monitoring tool",
+    "zh_cn": "颜值出众的自托管服务状态监控面板"
+  },
+  "description": {
+    "en_us": "Monitor HTTP(s), TCP, Ping, DNS, and Docker containers with instant alerting via Webhook, Telegram, and more.",
+    "zh_cn": "支持 HTTP/TCP/Ping/DNS 与端口监控，提供直观的状态页与多种消息告警通知。"
+  },
+  "category": "Utilities",
+  "version": "1",
+  "developer": "Louis Lam",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/uptime-kuma.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "3001",
+  "index_path": "/"
+}

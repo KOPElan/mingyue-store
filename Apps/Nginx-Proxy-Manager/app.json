@@ -1,0 +1,27 @@
+{
+  "id": "nginx-proxy-manager",
+  "name": {
+    "en_us": "Nginx Proxy Manager",
+    "zh_cn": "Nginx 反向代理"
+  },
+  "tagline": {
+    "en_us": "Expose web services with free SSL",
+    "zh_cn": "可视化反向代理与自动 SSL 证书管理"
+  },
+  "description": {
+    "en_us": "Manage Nginx proxy hosts with a clean Web UI and automatic Let's Encrypt SSL certificates.",
+    "zh_cn": "无需手写 Nginx 配置，图形化管理域名反代与 Let's Encrypt HTTPS 证书自动续期。"
+  },
+  "category": "Network",
+  "version": "latest",
+  "developer": "jc21",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nginx-proxy-manager.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "81",
+  "index_path": "/"
+}

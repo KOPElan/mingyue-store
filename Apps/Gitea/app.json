@@ -1,0 +1,27 @@
+{
+  "id": "gitea",
+  "name": {
+    "en_us": "Gitea",
+    "zh_cn": "Gitea 代码托管"
+  },
+  "tagline": {
+    "en_us": "Painless self-hosted Git service",
+    "zh_cn": "轻量级私有 Git 仓库与协作平台"
+  },
+  "description": {
+    "en_us": "Fast, easy-to-use self-hosted Git service with issues, pull requests, and CI/CD Actions support.",
+    "zh_cn": "开箱即用的私有 Git 服务，支持仓库管理、Issue、PR 以及 Actions 自动化构建。"
+  },
+  "category": "Developer",
+  "version": "latest",
+  "developer": "Gitea",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/gitea.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "3000",
+  "index_path": "/"
+}

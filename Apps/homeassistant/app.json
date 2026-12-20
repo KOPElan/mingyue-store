@@ -1,0 +1,27 @@
+{
+  "id": "homeassistant",
+  "name": {
+    "en_us": "Home Assistant",
+    "zh_cn": "Home Assistant 智能家居"
+  },
+  "tagline": {
+    "en_us": "Open source home automation",
+    "zh_cn": "开源本地优先的智能家居控制中枢"
+  },
+  "description": {
+    "en_us": "Open source home automation that puts local control and privacy first across thousands of smart devices.",
+    "zh_cn": "强大的开源智能家居平台，整合米家、HomeKit、Matter 等生态并实现本地自动化联动。"
+  },
+  "category": "Home Automation",
+  "version": "stable",
+  "developer": "Home Assistant",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/home-assistant.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "8123",
+  "index_path": "/"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "jellyfin",
+  "name": {
+    "en_us": "Jellyfin",
+    "zh_cn": "Jellyfin 影音库"
+  },
+  "tagline": {
+    "en_us": "Free software media system",
+    "zh_cn": "开源免费的家庭影音串流中心"
+  },
+  "description": {
+    "en_us": "Jellyfin is a free software media system that puts you in control of managing and streaming your media.",
+    "zh_cn": "Jellyfin 是一款完全开源免费的个人媒体服务器，支持电影、剧集、音乐管理与多端串流播放。"
+  },
+  "category": "Media",
+  "version": "latest",
+  "developer": "Jellyfin",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "8096",
+  "index_path": "/"
+}

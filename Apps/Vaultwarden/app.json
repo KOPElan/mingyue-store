@@ -1,0 +1,27 @@
+{
+  "id": "vaultwarden",
+  "name": {
+    "en_us": "Vaultwarden",
+    "zh_cn": "Vaultwarden 密码库"
+  },
+  "tagline": {
+    "en_us": "Lightweight Bitwarden-compatible server",
+    "zh_cn": "轻量级私有 Bitwarden 密码管理器"
+  },
+  "description": {
+    "en_us": "Unofficial Bitwarden compatible server written in Rust, ideal for self-hosted password management.",
+    "zh_cn": "使用 Rust 编写的轻量级 Bitwarden 兼容服务端，内存占用极低，支持全平台浏览器插件与客户端。"
+  },
+  "category": "Security",
+  "version": "latest",
+  "developer": "Vaultwarden",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vaultwarden.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "8000",
+  "index_path": "/"
+}

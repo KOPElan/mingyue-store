@@ -1,0 +1,27 @@
+{
+  "id": "navidrome",
+  "name": {
+    "en_us": "Navidrome",
+    "zh_cn": "Navidrome 音乐库"
+  },
+  "tagline": {
+    "en_us": "Modern Subsonic-compatible music server",
+    "zh_cn": "轻量级私人无损音乐串流服务"
+  },
+  "description": {
+    "en_us": "Fast, lightweight personal music collection server compatible with Subsonic/OpenSubsonic clients.",
+    "zh_cn": "兼容 Subsonic 协议的开源音乐服务器，低内存占用，支持多端音流播放器。"
+  },
+  "category": "Media",
+  "version": "latest",
+  "developer": "Navidrome",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/navidrome.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "4533",
+  "index_path": "/"
+}

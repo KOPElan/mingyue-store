@@ -1,0 +1,27 @@
+{
+  "id": "portainer",
+  "name": {
+    "en_us": "Portainer",
+    "zh_cn": "Portainer 容器面板"
+  },
+  "tagline": {
+    "en_us": "Visual container management UI",
+    "zh_cn": "经典的可视化 Docker 管理界面"
+  },
+  "description": {
+    "en_us": "Lightweight management UI to easily manage Docker hosts, containers, networks, and volumes.",
+    "zh_cn": "轻松管理 Docker 容器、网络、数据卷与堆栈的图形化运维工具。"
+  },
+  "category": "Developer",
+  "version": "latest",
+  "developer": "Portainer",
+  "author": "MingYue",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/portainer.svg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "scheme": "http",
+  "port": "9000",
+  "index_path": "/"
+}
