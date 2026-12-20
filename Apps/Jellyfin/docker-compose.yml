@@ -1,0 +1,45 @@
+name: jellyfin
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - target: 8096
+        published: "8096"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/$AppID/cache
+        target: /cache
+      - type: bind
+        source: /DATA/Media
+        target: /media
+    environment:
+      - TZ=$TZ
+x-casaos:
+  id: org.jellyfin.server
+  main: jellyfin
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: MingYue
+  developer: Jellyfin
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg
+  title:
+    en_us: Jellyfin
+    zh_cn: Jellyfin 影音库
+  tagline:
+    en_us: Free software media system
+    zh_cn: 开源免费的家庭影音串流中心
+  description:
+    en_us: Jellyfin is a free software media system that puts you in control of managing and streaming your media.
+    zh_cn: Jellyfin 是一款完全开源免费的个人媒体服务器，支持电影、剧集、音乐管理与多端串流播放。
+  version: latest
+  scheme: http
+  port_map: "8096"
+  index: /

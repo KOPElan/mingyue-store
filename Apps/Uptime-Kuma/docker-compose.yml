@@ -1,0 +1,39 @@
+name: uptime-kuma
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - target: 3001
+        published: "3001"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+    environment:
+      - TZ=$TZ
+x-casaos:
+  id: org.uptimekuma.monitor
+  main: uptime-kuma
+  architectures:
+    - amd64
+    - arm64
+  category: Utilities
+  author: MingYue
+  developer: Louis Lam
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/uptime-kuma.svg
+  title:
+    en_us: Uptime Kuma
+    zh_cn: Uptime Kuma 监控
+  tagline:
+    en_us: Fancy self-hosted monitoring tool
+    zh_cn: 颜值出众的自托管服务状态监控面板
+  description:
+    en_us: Monitor HTTP(s), TCP, Ping, DNS, and Docker containers with instant alerting via Webhook, Telegram, and more.
+    zh_cn: 支持 HTTP/TCP/Ping/DNS 与端口监控，提供直观的状态页与多种消息告警通知。
+  version: "1"
+  scheme: http
+  port_map: "3001"
+  index: /

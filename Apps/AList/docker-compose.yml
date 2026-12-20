@@ -1,0 +1,42 @@
+name: alist
+services:
+  alist:
+    image: xhofe/alist:latest
+    container_name: alist
+    restart: unless-stopped
+    ports:
+      - target: 5244
+        published: "5244"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /opt/alist/data
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - UMASK=022
+      - TZ=$TZ
+x-casaos:
+  id: nn.alist.app
+  main: alist
+  architectures:
+    - amd64
+    - arm64
+  category: Cloud
+  author: MingYue
+  developer: AList
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/alist.svg
+  title:
+    en_us: AList
+    zh_cn: AList 网盘聚合
+  tagline:
+    en_us: File list program supporting multiple storages
+    zh_cn: 支持多网盘挂载与 WebDAV 的聚合文件列表
+  description:
+    en_us: AList supports mounting local storage, S3, Google Drive, OneDrive, and many cloud drives via a single Web UI and WebDAV.
+    zh_cn: 聚合管理本地存储与各大主流网盘，提供统一浏览、在线预览与 WebDAV 挂载能力。
+  version: latest
+  scheme: http
+  port_map: "5244"
+  index: /

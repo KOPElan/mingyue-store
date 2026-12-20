@@ -1,0 +1,39 @@
+name: vaultwarden
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    environment:
+      - TZ=$TZ
+x-casaos:
+  id: org.vaultwarden.server
+  main: vaultwarden
+  architectures:
+    - amd64
+    - arm64
+  category: Security
+  author: MingYue
+  developer: Vaultwarden
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vaultwarden.svg
+  title:
+    en_us: Vaultwarden
+    zh_cn: Vaultwarden 密码库
+  tagline:
+    en_us: Lightweight Bitwarden-compatible server
+    zh_cn: 轻量级私有 Bitwarden 密码管理器
+  description:
+    en_us: Unofficial Bitwarden compatible server written in Rust, ideal for self-hosted password management.
+    zh_cn: 使用 Rust 编写的轻量级 Bitwarden 兼容服务端，内存占用极低，支持全平台浏览器插件与客户端。
+  version: latest
+  scheme: http
+  port_map: "8000"
+  index: /
