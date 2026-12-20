@@ -1,0 +1,306 @@
+{
+  "format_version": 1,
+  "store_name": "MingYue Official Store",
+  "apps": [
+    {
+      "slug": "alist",
+      "id": "alist",
+      "name": {
+        "en_us": "AList",
+        "zh_cn": "AList 网盘聚合"
+      },
+      "tagline": {
+        "en_us": "File list program supporting multiple storages",
+        "zh_cn": "支持多网盘挂载与 WebDAV 的聚合文件列表"
+      },
+      "description": {
+        "en_us": "AList supports mounting local storage, S3, Google Drive, OneDrive, and many cloud drives via a single Web UI and WebDAV.",
+        "zh_cn": "聚合管理本地存储与各大主流网盘，提供统一浏览、在线预览与 WebDAV 挂载能力。"
+      },
+      "category": "Cloud",
+      "version": "latest",
+      "developer": "AList",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/alist.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "5244",
+      "index_path": "/",
+      "compose": "apps/alist/docker-compose.yml",
+      "manifest": "apps/alist/app.json"
+    },
+    {
+      "slug": "gitea",
+      "id": "gitea",
+      "name": {
+        "en_us": "Gitea",
+        "zh_cn": "Gitea 代码托管"
+      },
+      "tagline": {
+        "en_us": "Painless self-hosted Git service",
+        "zh_cn": "轻量级私有 Git 仓库与协作平台"
+      },
+      "description": {
+        "en_us": "Fast, easy-to-use self-hosted Git service with issues, pull requests, and CI/CD Actions support.",
+        "zh_cn": "开箱即用的私有 Git 服务，支持仓库管理、Issue、PR 以及 Actions 自动化构建。"
+      },
+      "category": "Developer",
+      "version": "latest",
+      "developer": "Gitea",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/gitea.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "3000",
+      "index_path": "/",
+      "compose": "apps/gitea/docker-compose.yml",
+      "manifest": "apps/gitea/app.json"
+    },
+    {
+      "slug": "homeassistant",
+      "id": "homeassistant",
+      "name": {
+        "en_us": "Home Assistant",
+        "zh_cn": "Home Assistant 智能家居"
+      },
+      "tagline": {
+        "en_us": "Open source home automation",
+        "zh_cn": "开源本地优先的智能家居控制中枢"
+      },
+      "description": {
+        "en_us": "Open source home automation that puts local control and privacy first across thousands of smart devices.",
+        "zh_cn": "强大的开源智能家居平台，整合米家、HomeKit、Matter 等生态并实现本地自动化联动。"
+      },
+      "category": "Home Automation",
+      "version": "stable",
+      "developer": "Home Assistant",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/home-assistant.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "8123",
+      "index_path": "/",
+      "compose": "apps/homeassistant/docker-compose.yml",
+      "manifest": "apps/homeassistant/app.json"
+    },
+    {
+      "slug": "jellyfin",
+      "id": "jellyfin",
+      "name": {
+        "en_us": "Jellyfin",
+        "zh_cn": "Jellyfin 影音库"
+      },
+      "tagline": {
+        "en_us": "Free software media system",
+        "zh_cn": "开源免费的家庭影音串流中心"
+      },
+      "description": {
+        "en_us": "Jellyfin is a free software media system that puts you in control of managing and streaming your media.",
+        "zh_cn": "Jellyfin 是一款完全开源免费的个人媒体服务器，支持电影、剧集、音乐管理与多端串流播放。"
+      },
+      "category": "Media",
+      "version": "latest",
+      "developer": "Jellyfin",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "8096",
+      "index_path": "/",
+      "compose": "apps/jellyfin/docker-compose.yml",
+      "manifest": "apps/jellyfin/app.json"
+    },
+    {
+      "slug": "navidrome",
+      "id": "navidrome",
+      "name": {
+        "en_us": "Navidrome",
+        "zh_cn": "Navidrome 音乐库"
+      },
+      "tagline": {
+        "en_us": "Modern Subsonic-compatible music server",
+        "zh_cn": "轻量级私人无损音乐串流服务"
+      },
+      "description": {
+        "en_us": "Fast, lightweight personal music collection server compatible with Subsonic/OpenSubsonic clients.",
+        "zh_cn": "兼容 Subsonic 协议的开源音乐服务器，低内存占用，支持多端音流播放器。"
+      },
+      "category": "Media",
+      "version": "latest",
+      "developer": "Navidrome",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/navidrome.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "4533",
+      "index_path": "/",
+      "compose": "apps/navidrome/docker-compose.yml",
+      "manifest": "apps/navidrome/app.json"
+    },
+    {
+      "slug": "nginx-proxy-manager",
+      "id": "nginx-proxy-manager",
+      "name": {
+        "en_us": "Nginx Proxy Manager",
+        "zh_cn": "Nginx 反向代理"
+      },
+      "tagline": {
+        "en_us": "Expose web services with free SSL",
+        "zh_cn": "可视化反向代理与自动 SSL 证书管理"
+      },
+      "description": {
+        "en_us": "Manage Nginx proxy hosts with a clean Web UI and automatic Let's Encrypt SSL certificates.",
+        "zh_cn": "无需手写 Nginx 配置，图形化管理域名反代与 Let's Encrypt HTTPS 证书自动续期。"
+      },
+      "category": "Network",
+      "version": "latest",
+      "developer": "jc21",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nginx-proxy-manager.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "81",
+      "index_path": "/",
+      "compose": "apps/nginx-proxy-manager/docker-compose.yml",
+      "manifest": "apps/nginx-proxy-manager/app.json"
+    },
+    {
+      "slug": "portainer",
+      "id": "portainer",
+      "name": {
+        "en_us": "Portainer",
+        "zh_cn": "Portainer 容器面板"
+      },
+      "tagline": {
+        "en_us": "Visual container management UI",
+        "zh_cn": "经典的可视化 Docker 管理界面"
+      },
+      "description": {
+        "en_us": "Lightweight management UI to easily manage Docker hosts, containers, networks, and volumes.",
+        "zh_cn": "轻松管理 Docker 容器、网络、数据卷与堆栈的图形化运维工具。"
+      },
+      "category": "Developer",
+      "version": "latest",
+      "developer": "Portainer",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/portainer.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "9000",
+      "index_path": "/",
+      "compose": "apps/portainer/docker-compose.yml",
+      "manifest": "apps/portainer/app.json"
+    },
+    {
+      "slug": "qbittorrent",
+      "id": "qbittorrent",
+      "name": {
+        "en_us": "qBittorrent",
+        "zh_cn": "qBittorrent 下载器"
+      },
+      "tagline": {
+        "en_us": "Fast and lightweight BitTorrent client",
+        "zh_cn": "轻量高效的 BT/PT 离线下载工具"
+      },
+      "description": {
+        "en_us": "A feature-rich, open-source BitTorrent client with a clean Web UI for remote downloads.",
+        "zh_cn": "开源老牌 BT/PT 下载客户端，支持 Web 远程管理、RSS 订阅与下载速率限制。"
+      },
+      "category": "Downloader",
+      "version": "latest",
+      "developer": "qBittorrent",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/qbittorrent.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "8080",
+      "index_path": "/",
+      "compose": "apps/qbittorrent/docker-compose.yml",
+      "manifest": "apps/qbittorrent/app.json"
+    },
+    {
+      "slug": "uptime-kuma",
+      "id": "uptime-kuma",
+      "name": {
+        "en_us": "Uptime Kuma",
+        "zh_cn": "Uptime Kuma 监控"
+      },
+      "tagline": {
+        "en_us": "Fancy self-hosted monitoring tool",
+        "zh_cn": "颜值出众的自托管服务状态监控面板"
+      },
+      "description": {
+        "en_us": "Monitor HTTP(s), TCP, Ping, DNS, and Docker containers with instant alerting via Webhook, Telegram, and more.",
+        "zh_cn": "支持 HTTP/TCP/Ping/DNS 与端口监控，提供直观的状态页与多种消息告警通知。"
+      },
+      "category": "Utilities",
+      "version": "1",
+      "developer": "Louis Lam",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/uptime-kuma.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "3001",
+      "index_path": "/",
+      "compose": "apps/uptime-kuma/docker-compose.yml",
+      "manifest": "apps/uptime-kuma/app.json"
+    },
+    {
+      "slug": "vaultwarden",
+      "id": "vaultwarden",
+      "name": {
+        "en_us": "Vaultwarden",
+        "zh_cn": "Vaultwarden 密码库"
+      },
+      "tagline": {
+        "en_us": "Lightweight Bitwarden-compatible server",
+        "zh_cn": "轻量级私有 Bitwarden 密码管理器"
+      },
+      "description": {
+        "en_us": "Unofficial Bitwarden compatible server written in Rust, ideal for self-hosted password management.",
+        "zh_cn": "使用 Rust 编写的轻量级 Bitwarden 兼容服务端，内存占用极低，支持全平台浏览器插件与客户端。"
+      },
+      "category": "Security",
+      "version": "latest",
+      "developer": "Vaultwarden",
+      "author": "MingYue",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vaultwarden.svg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "scheme": "http",
+      "port": "8000",
+      "index_path": "/",
+      "compose": "apps/vaultwarden/docker-compose.yml",
+      "manifest": "apps/vaultwarden/app.json"
+    }
+  ]
+}

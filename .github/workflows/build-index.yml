@@ -1,0 +1,54 @@
+name: Build Store Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate index.json from apps/*/app.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          apps = []
+          for meta_path in sorted(Path("apps").glob("*/app.json")):
+              slug = meta_path.parent.name
+              compose_path = meta_path.parent / "docker-compose.yml"
+              if not compose_path.exists():
+                  raise SystemExit(f"Missing docker-compose.yml for {slug}")
+              data = json.loads(meta_path.read_text(encoding="utf-8"))
+              apps.append({
+                  "slug": slug,
+                  **data,
+                  "compose": f"apps/{slug}/docker-compose.yml",
+                  "manifest": f"apps/{slug}/app.json",
+              })
+          apps.sort(key=lambda a: a.get("name", {}).get("en_us", a["slug"]).lower())
+          Path("index.json").write_text(
+              json.dumps({"format_version": 1, "store_name": "MingYue Official Store", "apps": apps}, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Indexed {len(apps)} apps.")
+          EOF
+      - name: Commit index.json if changed
+        run: |
+          if git diff --quiet index.json; then
+            echo "index.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "chore: rebuild index.json [skip ci]"
+          git push
