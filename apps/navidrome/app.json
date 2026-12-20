@@ -12,7 +12,7 @@
     "en_us": "Fast, lightweight personal music collection server compatible with Subsonic/OpenSubsonic clients.",
     "zh_cn": "兼容 Subsonic 协议的开源音乐服务器，低内存占用，支持多端音流播放器。"
   },
-  "category": "Media",
+  "category": "media",
   "version": "latest",
   "developer": "Navidrome",
   "author": "MingYue",
@@ -23,5 +23,24 @@
   ],
   "scheme": "http",
   "port": "4533",
-  "index_path": "/"
+  "index_path": "/",
+  "fields": [
+    {
+      "key": "MUSIC_DIR",
+      "type": "path",
+      "label": {
+        "en_us": "Music Directory",
+        "zh_cn": "音乐目录",
+        "zh_tw": "音樂目錄"
+      },
+      "description": {
+        "en_us": "Host folder containing your music library (read-only)",
+        "zh_cn": "宿主机存放音乐文件的目录（只读挂载）",
+        "zh_tw": "宿主機存放音樂檔案的目錄（唯讀掛載）"
+      },
+      "default": "/srv/music",
+      "placeholder": "/mnt/data/music",
+      "required": true
+    }
+  ]
 }

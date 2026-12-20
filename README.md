@@ -52,7 +52,7 @@ mingyue-store/
          "en_us": "AList supports mounting local storage, S3, Google Drive, OneDrive, and many cloud drives.",
          "zh_cn": "聚合管理本地存储与各大主流网盘，提供统一浏览、在线预览与 WebDAV 挂载能力。"
        },
-       "category": "Cloud",
+       "category": "cloud",
        "version": "latest",
        "developer": "AList",
        "author": "YourName",
@@ -63,16 +63,47 @@ mingyue-store/
        "index_path": "/"
      }
      ```
-   - 可选字段：`thumbnail`（缩略图 URL）、`screenshots`（截图 URL 数组）、`tips`（安装提示说明）。
+   - **推荐通过 MingYue 面板「本地私有商店」可视化配置生成应用**，可自动使用官方分类码与标准格式。
+   - 若手动编写 `app.json`，`category` **必须**使用下方官方分类码表中的值（CI 会自动校验）：
+
+     | 分类码 (`id`) | 中文 (zh_cn) | English (en_us) |
+     | :--- | :--- | :--- |
+     | `media` | 影音媒体 | Media |
+     | `photos` | 相册图库 | Photos |
+     | `cloud` | 云存储 | Cloud |
+     | `downloader` | 下载工具 | Downloader |
+     | `home-automation` | 智能家居 | Home Automation |
+     | `developer` | 开发工具 | Developer |
+     | `network` | 网络工具 | Network |
+     | `security` | 安全隐私 | Security |
+     | `monitoring` | 监控运维 | Monitoring |
+     | `productivity` | 效率办公 | Productivity |
+     | `ai` | 人工智能 | AI |
+     | `utilities` | 实用工具 | Utilities |
+     | `other` | 其他 | Other |
+
+   - 可选字段：`thumbnail`（缩略图 URL）、`screenshots`（截图 URL 数组）、`tips`（安装提示说明）、`fields`（用户可配置变量声明，见下方）。
    - 本地资源：远程商店同步时会自动识别同目录下的 `icon.svg` / `icon.png` / `thumbnail.*` 以及 `screenshots/` 下的图片文件。
 
-3. **编写 `docker-compose.yml`**
+3. **编写 `docker-compose.yml` 与用户可配置项（`fields`）**
    - 保持为标准、纯净的 Docker Compose 配置，不要混入 `x-casaos` 等第三方私有字段。
    - 推荐使用 `restart: unless-stopped`，并避免绑定不必要的特权模式。
-   - MingYue 部署时会自动替换以下常见占位符（支持 `$VAR` 和 `${VAR}` 两种写法）：
-     - `$AppID`（及 `/DATA/AppData/$AppID`）
-     - `$PUID`、`$PGID`
-     - `$TZ`
+   - **内置环境变量**（MingYue 部署时自动注入，无需在 `fields` 中声明）：`$AppID`（及 `/DATA/AppData/$AppID`）、`$PUID`、`$PGID`、`$TZ`、`$UMASK`（均支持 `${VAR}` 写法）。
+   - **用户可配置变量**（如媒体目录、音乐目录、下载目录、密码等）：在 `docker-compose.yml` 中使用标准 `${VAR}` 占位符，并在 `app.json` 的 `fields` 数组中声明元数据，安装向导会自动渲染对应表单（CI 会校验所有非内置 `${VAR}` 都已声明）：
+     ```json
+     "fields": [
+       {
+         "key": "MEDIA_DIR",
+         "type": "path",
+         "label": { "en_us": "Media Directory", "zh_cn": "媒体目录", "zh_tw": "媒體目錄" },
+         "description": { "en_us": "Host folder for movies and shows", "zh_cn": "宿主机存放电影、剧集、音乐的目录" },
+         "default": "/srv/media",
+         "placeholder": "/mnt/data/media",
+         "required": true
+       }
+     ]
+     ```
+     支持的 `type`：`path`（目录路径）、`text`（文本）、`password`（密码）、`number`（数字）。
 
 4. **不要手动修改 `index.json`**
    - PR 只需改动 `apps/` 目录。合并到 `main` 分支后，GitHub Actions（`.github/workflows/build-index.yml`）会自动校验 `docker-compose.yml` 是否存在并重新生成提交 `index.json`。

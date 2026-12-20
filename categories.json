@@ -1,0 +1,54 @@
+[
+  {
+    "id": "media",
+    "label": { "en_us": "Media", "zh_cn": "影音媒体", "zh_tw": "影音媒體" }
+  },
+  {
+    "id": "photos",
+    "label": { "en_us": "Photos", "zh_cn": "相册图库", "zh_tw": "相簿圖庫" }
+  },
+  {
+    "id": "cloud",
+    "label": { "en_us": "Cloud", "zh_cn": "云存储", "zh_tw": "雲端儲存" }
+  },
+  {
+    "id": "downloader",
+    "label": { "en_us": "Downloader", "zh_cn": "下载工具", "zh_tw": "下載工具" }
+  },
+  {
+    "id": "home-automation",
+    "label": { "en_us": "Home Automation", "zh_cn": "智能家居", "zh_tw": "智慧家庭" }
+  },
+  {
+    "id": "developer",
+    "label": { "en_us": "Developer", "zh_cn": "开发工具", "zh_tw": "開發工具" }
+  },
+  {
+    "id": "network",
+    "label": { "en_us": "Network", "zh_cn": "网络工具", "zh_tw": "網路工具" }
+  },
+  {
+    "id": "security",
+    "label": { "en_us": "Security", "zh_cn": "安全隐私", "zh_tw": "安全隱私" }
+  },
+  {
+    "id": "monitoring",
+    "label": { "en_us": "Monitoring", "zh_cn": "监控运维", "zh_tw": "監控維運" }
+  },
+  {
+    "id": "productivity",
+    "label": { "en_us": "Productivity", "zh_cn": "效率办公", "zh_tw": "效率辦公" }
+  },
+  {
+    "id": "ai",
+    "label": { "en_us": "AI", "zh_cn": "人工智能", "zh_tw": "人工智慧" }
+  },
+  {
+    "id": "utilities",
+    "label": { "en_us": "Utilities", "zh_cn": "实用工具", "zh_tw": "實用工具" }
+  },
+  {
+    "id": "other",
+    "label": { "en_us": "Other", "zh_cn": "其他", "zh_tw": "其他" }
+  }
+]

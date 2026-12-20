@@ -12,7 +12,7 @@
     "en_us": "Monitor HTTP(s), TCP, Ping, DNS, and Docker containers with instant alerting via Webhook, Telegram, and more.",
     "zh_cn": "支持 HTTP/TCP/Ping/DNS 与端口监控，提供直观的状态页与多种消息告警通知。"
   },
-  "category": "Utilities",
+  "category": "monitoring",
   "version": "1",
   "developer": "Louis Lam",
   "author": "MingYue",

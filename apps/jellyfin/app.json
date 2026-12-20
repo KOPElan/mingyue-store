@@ -12,7 +12,7 @@
     "en_us": "Jellyfin is a free software media system that puts you in control of managing and streaming your media.",
     "zh_cn": "Jellyfin 是一款完全开源免费的个人媒体服务器，支持电影、剧集、音乐管理与多端串流播放。"
   },
-  "category": "Media",
+  "category": "media",
   "version": "latest",
   "developer": "Jellyfin",
   "author": "MingYue",
@@ -23,5 +23,24 @@
   ],
   "scheme": "http",
   "port": "8096",
-  "index_path": "/"
+  "index_path": "/",
+  "fields": [
+    {
+      "key": "MEDIA_DIR",
+      "type": "path",
+      "label": {
+        "en_us": "Media Directory",
+        "zh_cn": "媒体目录",
+        "zh_tw": "媒體目錄"
+      },
+      "description": {
+        "en_us": "Host folder containing movies, TV shows, and music",
+        "zh_cn": "宿主机存放电影、剧集、音乐的目录",
+        "zh_tw": "宿主機存放電影、劇集、音樂的目錄"
+      },
+      "default": "/srv/media",
+      "placeholder": "/mnt/data/media",
+      "required": true
+    }
+  ]
 }

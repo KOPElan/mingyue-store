@@ -12,7 +12,7 @@
     "en_us": "Open source home automation that puts local control and privacy first across thousands of smart devices.",
     "zh_cn": "强大的开源智能家居平台，整合米家、HomeKit、Matter 等生态并实现本地自动化联动。"
   },
-  "category": "Home Automation",
+  "category": "home-automation",
   "version": "stable",
   "developer": "Home Assistant",
   "author": "MingYue",

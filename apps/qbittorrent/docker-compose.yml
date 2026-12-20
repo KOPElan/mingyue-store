@@ -19,7 +19,7 @@ services:
         source: ./config
         target: /config
       - type: bind
-        source: /DATA/Downloads
+        source: ${DOWNLOAD_DIR}
         target: /downloads
     environment:
       - PUID=$PUID

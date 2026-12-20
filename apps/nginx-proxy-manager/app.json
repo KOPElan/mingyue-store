@@ -12,7 +12,7 @@
     "en_us": "Manage Nginx proxy hosts with a clean Web UI and automatic Let's Encrypt SSL certificates.",
     "zh_cn": "无需手写 Nginx 配置，图形化管理域名反代与 Let's Encrypt HTTPS 证书自动续期。"
   },
-  "category": "Network",
+  "category": "network",
   "version": "latest",
   "developer": "jc21",
   "author": "MingYue",

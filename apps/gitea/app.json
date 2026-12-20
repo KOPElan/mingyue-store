@@ -12,7 +12,7 @@
     "en_us": "Fast, easy-to-use self-hosted Git service with issues, pull requests, and CI/CD Actions support.",
     "zh_cn": "开箱即用的私有 Git 服务，支持仓库管理、Issue、PR 以及 Actions 自动化构建。"
   },
-  "category": "Developer",
+  "category": "developer",
   "version": "latest",
   "developer": "Gitea",
   "author": "MingYue",

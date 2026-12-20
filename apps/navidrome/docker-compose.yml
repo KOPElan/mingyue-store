@@ -13,7 +13,7 @@ services:
         source: ./data
         target: /data
       - type: bind
-        source: /DATA/Media/Music
+        source: ${MUSIC_DIR}
         target: /music
         read_only: true
     environment:

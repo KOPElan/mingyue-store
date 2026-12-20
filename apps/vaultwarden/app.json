@@ -12,7 +12,7 @@
     "en_us": "Unofficial Bitwarden compatible server written in Rust, ideal for self-hosted password management.",
     "zh_cn": "使用 Rust 编写的轻量级 Bitwarden 兼容服务端，内存占用极低，支持全平台浏览器插件与客户端。"
   },
-  "category": "Security",
+  "category": "security",
   "version": "latest",
   "developer": "Vaultwarden",
   "author": "MingYue",

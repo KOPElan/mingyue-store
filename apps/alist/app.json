@@ -12,7 +12,7 @@
     "en_us": "AList supports mounting local storage, S3, Google Drive, OneDrive, and many cloud drives via a single Web UI and WebDAV.",
     "zh_cn": "聚合管理本地存储与各大主流网盘，提供统一浏览、在线预览与 WebDAV 挂载能力。"
   },
-  "category": "Cloud",
+  "category": "cloud",
   "version": "latest",
   "developer": "AList",
   "author": "MingYue",

@@ -12,7 +12,7 @@
     "en_us": "A feature-rich, open-source BitTorrent client with a clean Web UI for remote downloads.",
     "zh_cn": "开源老牌 BT/PT 下载客户端，支持 Web 远程管理、RSS 订阅与下载速率限制。"
   },
-  "category": "Downloader",
+  "category": "downloader",
   "version": "latest",
   "developer": "qBittorrent",
   "author": "MingYue",
@@ -23,5 +23,24 @@
   ],
   "scheme": "http",
   "port": "8080",
-  "index_path": "/"
+  "index_path": "/",
+  "fields": [
+    {
+      "key": "DOWNLOAD_DIR",
+      "type": "path",
+      "label": {
+        "en_us": "Downloads Directory",
+        "zh_cn": "下载目录",
+        "zh_tw": "下載目錄"
+      },
+      "description": {
+        "en_us": "Host folder for downloaded files",
+        "zh_cn": "宿主机保存下载文件的目录",
+        "zh_tw": "宿主機儲存下載檔案的目錄"
+      },
+      "default": "/srv/downloads",
+      "placeholder": "/mnt/data/downloads",
+      "required": true
+    }
+  ]
 }

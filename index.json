@@ -1,6 +1,112 @@
 {
   "format_version": 1,
   "store_name": "MingYue Official Store",
+  "categories": [
+    {
+      "id": "media",
+      "label": {
+        "en_us": "Media",
+        "zh_cn": "影音媒体",
+        "zh_tw": "影音媒體"
+      }
+    },
+    {
+      "id": "photos",
+      "label": {
+        "en_us": "Photos",
+        "zh_cn": "相册图库",
+        "zh_tw": "相簿圖庫"
+      }
+    },
+    {
+      "id": "cloud",
+      "label": {
+        "en_us": "Cloud",
+        "zh_cn": "云存储",
+        "zh_tw": "雲端儲存"
+      }
+    },
+    {
+      "id": "downloader",
+      "label": {
+        "en_us": "Downloader",
+        "zh_cn": "下载工具",
+        "zh_tw": "下載工具"
+      }
+    },
+    {
+      "id": "home-automation",
+      "label": {
+        "en_us": "Home Automation",
+        "zh_cn": "智能家居",
+        "zh_tw": "智慧家庭"
+      }
+    },
+    {
+      "id": "developer",
+      "label": {
+        "en_us": "Developer",
+        "zh_cn": "开发工具",
+        "zh_tw": "開發工具"
+      }
+    },
+    {
+      "id": "network",
+      "label": {
+        "en_us": "Network",
+        "zh_cn": "网络工具",
+        "zh_tw": "網路工具"
+      }
+    },
+    {
+      "id": "security",
+      "label": {
+        "en_us": "Security",
+        "zh_cn": "安全隐私",
+        "zh_tw": "安全隱私"
+      }
+    },
+    {
+      "id": "monitoring",
+      "label": {
+        "en_us": "Monitoring",
+        "zh_cn": "监控运维",
+        "zh_tw": "監控維運"
+      }
+    },
+    {
+      "id": "productivity",
+      "label": {
+        "en_us": "Productivity",
+        "zh_cn": "效率办公",
+        "zh_tw": "效率辦公"
+      }
+    },
+    {
+      "id": "ai",
+      "label": {
+        "en_us": "AI",
+        "zh_cn": "人工智能",
+        "zh_tw": "人工智慧"
+      }
+    },
+    {
+      "id": "utilities",
+      "label": {
+        "en_us": "Utilities",
+        "zh_cn": "实用工具",
+        "zh_tw": "實用工具"
+      }
+    },
+    {
+      "id": "other",
+      "label": {
+        "en_us": "Other",
+        "zh_cn": "其他",
+        "zh_tw": "其他"
+      }
+    }
+  ],
   "apps": [
     {
       "slug": "alist",
@@ -17,7 +123,7 @@
         "en_us": "AList supports mounting local storage, S3, Google Drive, OneDrive, and many cloud drives via a single Web UI and WebDAV.",
         "zh_cn": "聚合管理本地存储与各大主流网盘，提供统一浏览、在线预览与 WebDAV 挂载能力。"
       },
-      "category": "Cloud",
+      "category": "cloud",
       "version": "latest",
       "developer": "AList",
       "author": "MingYue",
@@ -47,7 +153,7 @@
         "en_us": "Fast, easy-to-use self-hosted Git service with issues, pull requests, and CI/CD Actions support.",
         "zh_cn": "开箱即用的私有 Git 服务，支持仓库管理、Issue、PR 以及 Actions 自动化构建。"
       },
-      "category": "Developer",
+      "category": "developer",
       "version": "latest",
       "developer": "Gitea",
       "author": "MingYue",
@@ -77,7 +183,7 @@
         "en_us": "Open source home automation that puts local control and privacy first across thousands of smart devices.",
         "zh_cn": "强大的开源智能家居平台，整合米家、HomeKit、Matter 等生态并实现本地自动化联动。"
       },
-      "category": "Home Automation",
+      "category": "home-automation",
       "version": "stable",
       "developer": "Home Assistant",
       "author": "MingYue",
@@ -107,7 +213,7 @@
         "en_us": "Jellyfin is a free software media system that puts you in control of managing and streaming your media.",
         "zh_cn": "Jellyfin 是一款完全开源免费的个人媒体服务器，支持电影、剧集、音乐管理与多端串流播放。"
       },
-      "category": "Media",
+      "category": "media",
       "version": "latest",
       "developer": "Jellyfin",
       "author": "MingYue",
@@ -119,6 +225,25 @@
       "scheme": "http",
       "port": "8096",
       "index_path": "/",
+      "fields": [
+        {
+          "key": "MEDIA_DIR",
+          "type": "path",
+          "label": {
+            "en_us": "Media Directory",
+            "zh_cn": "媒体目录",
+            "zh_tw": "媒體目錄"
+          },
+          "description": {
+            "en_us": "Host folder containing movies, TV shows, and music",
+            "zh_cn": "宿主机存放电影、剧集、音乐的目录",
+            "zh_tw": "宿主機存放電影、劇集、音樂的目錄"
+          },
+          "default": "/srv/media",
+          "placeholder": "/mnt/data/media",
+          "required": true
+        }
+      ],
       "compose": "apps/jellyfin/docker-compose.yml",
       "manifest": "apps/jellyfin/app.json"
     },
@@ -137,7 +262,7 @@
         "en_us": "Fast, lightweight personal music collection server compatible with Subsonic/OpenSubsonic clients.",
         "zh_cn": "兼容 Subsonic 协议的开源音乐服务器，低内存占用，支持多端音流播放器。"
       },
-      "category": "Media",
+      "category": "media",
       "version": "latest",
       "developer": "Navidrome",
       "author": "MingYue",
@@ -149,6 +274,25 @@
       "scheme": "http",
       "port": "4533",
       "index_path": "/",
+      "fields": [
+        {
+          "key": "MUSIC_DIR",
+          "type": "path",
+          "label": {
+            "en_us": "Music Directory",
+            "zh_cn": "音乐目录",
+            "zh_tw": "音樂目錄"
+          },
+          "description": {
+            "en_us": "Host folder containing your music library (read-only)",
+            "zh_cn": "宿主机存放音乐文件的目录（只读挂载）",
+            "zh_tw": "宿主機存放音樂檔案的目錄（唯讀掛載）"
+          },
+          "default": "/srv/music",
+          "placeholder": "/mnt/data/music",
+          "required": true
+        }
+      ],
       "compose": "apps/navidrome/docker-compose.yml",
       "manifest": "apps/navidrome/app.json"
     },
@@ -167,7 +311,7 @@
         "en_us": "Manage Nginx proxy hosts with a clean Web UI and automatic Let's Encrypt SSL certificates.",
         "zh_cn": "无需手写 Nginx 配置，图形化管理域名反代与 Let's Encrypt HTTPS 证书自动续期。"
       },
-      "category": "Network",
+      "category": "network",
       "version": "latest",
       "developer": "jc21",
       "author": "MingYue",
@@ -197,7 +341,7 @@
         "en_us": "Lightweight management UI to easily manage Docker hosts, containers, networks, and volumes.",
         "zh_cn": "轻松管理 Docker 容器、网络、数据卷与堆栈的图形化运维工具。"
       },
-      "category": "Developer",
+      "category": "developer",
       "version": "latest",
       "developer": "Portainer",
       "author": "MingYue",
@@ -227,7 +371,7 @@
         "en_us": "A feature-rich, open-source BitTorrent client with a clean Web UI for remote downloads.",
         "zh_cn": "开源老牌 BT/PT 下载客户端，支持 Web 远程管理、RSS 订阅与下载速率限制。"
       },
-      "category": "Downloader",
+      "category": "downloader",
       "version": "latest",
       "developer": "qBittorrent",
       "author": "MingYue",
@@ -239,6 +383,25 @@
       "scheme": "http",
       "port": "8080",
       "index_path": "/",
+      "fields": [
+        {
+          "key": "DOWNLOAD_DIR",
+          "type": "path",
+          "label": {
+            "en_us": "Downloads Directory",
+            "zh_cn": "下载目录",
+            "zh_tw": "下載目錄"
+          },
+          "description": {
+            "en_us": "Host folder for downloaded files",
+            "zh_cn": "宿主机保存下载文件的目录",
+            "zh_tw": "宿主機儲存下載檔案的目錄"
+          },
+          "default": "/srv/downloads",
+          "placeholder": "/mnt/data/downloads",
+          "required": true
+        }
+      ],
       "compose": "apps/qbittorrent/docker-compose.yml",
       "manifest": "apps/qbittorrent/app.json"
     },
@@ -257,7 +420,7 @@
         "en_us": "Monitor HTTP(s), TCP, Ping, DNS, and Docker containers with instant alerting via Webhook, Telegram, and more.",
         "zh_cn": "支持 HTTP/TCP/Ping/DNS 与端口监控，提供直观的状态页与多种消息告警通知。"
       },
-      "category": "Utilities",
+      "category": "monitoring",
       "version": "1",
       "developer": "Louis Lam",
       "author": "MingYue",
@@ -287,7 +450,7 @@
         "en_us": "Unofficial Bitwarden compatible server written in Rust, ideal for self-hosted password management.",
         "zh_cn": "使用 Rust 编写的轻量级 Bitwarden 兼容服务端，内存占用极低，支持全平台浏览器插件与客户端。"
       },
-      "category": "Security",
+      "category": "security",
       "version": "latest",
       "developer": "Vaultwarden",
       "author": "MingYue",

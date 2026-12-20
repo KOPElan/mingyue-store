@@ -16,7 +16,7 @@ services:
         source: ./cache
         target: /cache
       - type: bind
-        source: /DATA/Media
+        source: ${MEDIA_DIR}
         target: /media
     environment:
       - TZ=$TZ

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'apps/**'
+      - 'categories.json'
   workflow_dispatch:
 
 permissions:
@@ -15,11 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate index.json from apps/*/app.json
+      - name: Validate apps & generate index.json
         run: |
           python3 - <<'EOF'
           import json
+          import re
           from pathlib import Path
+
+          BUILTIN_VARS = {"PUID", "PGID", "TZ", "UMASK", "APP_ID", "AppID"}
+          VAR_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)")
+
+          categories_path = Path("categories.json")
+          categories = json.loads(categories_path.read_text(encoding="utf-8"))
+          valid_cat_ids = {c["id"] for c in categories}
 
           apps = []
           for meta_path in sorted(Path("apps").glob("*/app.json")):
@@ -28,6 +37,17 @@ jobs:
               if not compose_path.exists():
                   raise SystemExit(f"Missing docker-compose.yml for {slug}")
               data = json.loads(meta_path.read_text(encoding="utf-8"))
+              cat = data.get("category", "")
+              if cat not in valid_cat_ids:
+                  raise SystemExit(f"Invalid category '{cat}' in {slug}/app.json; allowed: {sorted(valid_cat_ids)}")
+
+              declared_fields = {f["key"] for f in data.get("fields", []) if isinstance(f, dict) and f.get("key")}
+              compose_text = compose_path.read_text(encoding="utf-8")
+              used_vars = {m.group(1) or m.group(2) for m in VAR_RE.finditer(compose_text)}
+              undeclared = sorted(v for v in used_vars if v not in BUILTIN_VARS and v not in declared_fields)
+              if undeclared:
+                  raise SystemExit(f"Undeclared compose variables in {slug}/docker-compose.yml: {undeclared}")
+
               apps.append({
                   "slug": slug,
                   **data,
@@ -36,10 +56,15 @@ jobs:
               })
           apps.sort(key=lambda a: a.get("name", {}).get("en_us", a["slug"]).lower())
           Path("index.json").write_text(
-              json.dumps({"format_version": 1, "store_name": "MingYue Official Store", "apps": apps}, ensure_ascii=False, indent=2) + "\n",
+              json.dumps({
+                  "format_version": 1,
+                  "store_name": "MingYue Official Store",
+                  "categories": categories,
+                  "apps": apps,
+              }, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
-          print(f"Indexed {len(apps)} apps.")
+          print(f"Indexed {len(apps)} apps across {len(categories)} categories.")
           EOF
       - name: Commit index.json if changed
         run: |
