@@ -16,7 +16,7 @@ services:
         protocol: udp
     volumes:
       - type: bind
-        source: /DATA/AppData/$AppID/config
+        source: ./config
         target: /config
       - type: bind
         source: /DATA/Downloads

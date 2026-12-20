@@ -10,7 +10,7 @@ services:
         protocol: tcp
     volumes:
       - type: bind
-        source: /DATA/AppData/$AppID/data
+        source: ./data
         target: /app/data
     environment:
       - TZ=$TZ

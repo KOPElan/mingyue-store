@@ -13,7 +13,7 @@ services:
         protocol: tcp
     volumes:
       - type: bind
-        source: /DATA/AppData/$AppID/data
+        source: ./data
         target: /data
     environment:
       - USER_UID=$PUID
