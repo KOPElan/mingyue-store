@@ -6,6 +6,8 @@ on:
     paths:
       - 'apps/**'
       - 'categories.json'
+      - 'scripts/*compose_vars.py'
+      - '.github/workflows/build-index.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,15 +18,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test Compose variable validation
+        run: |
+          python3 -m pip install PyYAML==6.0.3
+          python3 -m unittest scripts.test_compose_vars
       - name: Validate apps & generate index.json
         run: |
           python3 - <<'EOF'
           import json
-          import re
           from pathlib import Path
 
-          BUILTIN_VARS = {"PUID", "PGID", "TZ", "UMASK", "APP_ID", "AppID"}
-          VAR_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)")
+          import yaml
+          from scripts.compose_vars import undeclared_vars
 
           categories_path = Path("categories.json")
           categories = json.loads(categories_path.read_text(encoding="utf-8"))
@@ -41,10 +49,11 @@ jobs:
               if cat not in valid_cat_ids:
                   raise SystemExit(f"Invalid category '{cat}' in {slug}/app.json; allowed: {sorted(valid_cat_ids)}")
 
-              declared_fields = {f["key"] for f in data.get("fields", []) if isinstance(f, dict) and f.get("key")}
               compose_text = compose_path.read_text(encoding="utf-8")
-              used_vars = {m.group(1) or m.group(2) for m in VAR_RE.finditer(compose_text)}
-              undeclared = sorted(v for v in used_vars if v not in BUILTIN_VARS and v not in declared_fields)
+              try:
+                  undeclared = undeclared_vars(compose_text, data.get("fields", []))
+              except yaml.YAMLError as exc:
+                  raise SystemExit(f"Invalid YAML in {compose_path}: {exc}") from exc
               if undeclared:
                   raise SystemExit(f"Undeclared compose variables in {slug}/docker-compose.yml: {undeclared}")
 

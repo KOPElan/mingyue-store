@@ -88,7 +88,10 @@ mingyue-store/
 3. **编写 `docker-compose.yml` 与用户可配置项（`fields`）**
    - 保持为标准、纯净的 Docker Compose 配置，不要混入 `x-casaos` 等第三方私有字段。
    - 推荐使用 `restart: unless-stopped`，并避免绑定不必要的特权模式。
-   - **内置环境变量**（MingYue 部署时自动注入，无需在 `fields` 中声明）：`$AppID`（及 `/DATA/AppData/$AppID`）、`$PUID`、`$PGID`、`$TZ`、`$UMASK`（均支持 `${VAR}` 写法）。
+   - **内置环境变量**（MingYue 部署时自动注入，无需在 `fields` 中声明）：`$AppID`（及 `/DATA/AppData/$AppID`）、`$APP_ID`、`$PUID`、`$PGID`、`$TZ`、`$UMASK`（均支持 `${VAR}` 写法）。
+   - **变量契约**：只在 YAML 值中写 `$NAME` 或 `${NAME}`，按 `[A-Za-z_][A-Za-z0-9_]*` 区分大小写。键和 YAML 注释不参与替换，带引号的 `#` 和块标量里的文字属于值。`$$` 原样交给 Compose，例如 `$$HOSTNAME`。
+   - `:-`、`-`、`:?`、`?`、`:+`、`+` 及嵌套操作数中的非内置变量也必须声明，例如 `${PORT:-8080}` 和 `${PORT:?required}` 都需要 `fields.key = PORT`。安装时内置值优先，其他字段先取去掉首尾空白的输入，空值回退到 `fields.default`，再应用运算符。带冒号的运算符同时检查未设置和空串。输入值中的 `$` 按字面量处理。
+   - 未满足的 `:?` / `?` 表达式保留给 Compose，可能读取部署环境中的同名变量。要求向导和 API 在部署前拦截空值时，请设 `required: true`。这项检查早于模板中的默认值。
    - **用户可配置变量**（如媒体目录、音乐目录、下载目录、密码等）：在 `docker-compose.yml` 中使用标准 `${VAR}` 占位符，并在 `app.json` 的 `fields` 数组中声明元数据，安装向导会自动渲染对应表单（CI 会校验所有非内置 `${VAR}` 都已声明）：
      ```json
      "fields": [
@@ -165,7 +168,7 @@ Add a directory under `apps/<slug>/` and open a Pull Request:
 
 1. **Directory name (`slug`)**: Must match `^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$` (lowercase kebab-case recommended, e.g. `uptime-kuma`). Must contain both `app.json` and `docker-compose.yml`.
 2. **`app.json`**: Fill in `id`, localized `name` / `tagline` / `description` (`en_us` and `zh_cn`), `category`, `version`, `developer`, `author`, `icon`, `architectures`, `scheme` (`http` / `https`), `port`, and `index_path`. Optional fields: `thumbnail`, `screenshots`, `tips`.
-3. **`docker-compose.yml`**: Keep it pure, standard Docker Compose without vendor-specific blocks like `x-casaos`. Common placeholders (`$AppID` / `/DATA/AppData/$AppID`, `$PUID`, `$PGID`, `$TZ`, and `${...}` forms) are automatically substituted during deployment.
+3. **`docker-compose.yml`**: Keep it pure, standard Docker Compose without vendor-specific blocks like `x-casaos`. Common placeholders (`$AppID` / `/DATA/AppData/$AppID`, `$APP_ID`, `$PUID`, `$PGID`, `$UMASK`, `$TZ`, and `${...}` forms) are automatically substituted during deployment. Declare other names in `app.json` under `fields`, even inside `${PORT:-8080}`, `${PORT:?required}` or nested operands. Only YAML values are scanned. Use `$$` to escape a dollar sign. Set `required: true` to reject missing input before Compose can consult its environment.
 4. **Do not edit `index.json` manually**: Only modify files under `apps/`. After merging to `main`, `.github/workflows/build-index.yml` automatically validates `docker-compose.yml` exists and rebuilds `index.json`.
 
 ### Self-Hosting a Private App Store
