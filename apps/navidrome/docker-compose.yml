@@ -9,13 +9,8 @@ services:
         published: "4533"
         protocol: tcp
     volumes:
-      - type: bind
-        source: ./data
-        target: /data
-      - type: bind
-        source: ${MUSIC_DIR}
-        target: /music
-        read_only: true
+      - ./data:/data
+      - ${MUSIC_DIR}:/music:ro
     environment:
       - ND_SCANSCHEDULE=1h
       - ND_LOGLEVEL=info

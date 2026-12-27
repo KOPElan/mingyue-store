@@ -9,9 +9,7 @@ services:
         published: "5244"
         protocol: tcp
     volumes:
-      - type: bind
-        source: ./data
-        target: /opt/alist/data
+      - ./data:/opt/alist/data
     environment:
       - PUID=$PUID
       - PGID=$PGID

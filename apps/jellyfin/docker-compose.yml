@@ -9,14 +9,8 @@ services:
         published: "8096"
         protocol: tcp
     volumes:
-      - type: bind
-        source: ./config
-        target: /config
-      - type: bind
-        source: ./cache
-        target: /cache
-      - type: bind
-        source: ${MEDIA_DIR}
-        target: /media
+      - ./config:/config
+      - ./cache:/cache
+      - ${MEDIA_DIR}:/media
     environment:
       - TZ=$TZ

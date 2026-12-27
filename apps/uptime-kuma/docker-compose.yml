@@ -9,8 +9,6 @@ services:
         published: "3001"
         protocol: tcp
     volumes:
-      - type: bind
-        source: ./data
-        target: /app/data
+      - ./data:/app/data
     environment:
       - TZ=$TZ

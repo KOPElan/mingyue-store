@@ -15,11 +15,7 @@ services:
         published: "443"
         protocol: tcp
     volumes:
-      - type: bind
-        source: ./data
-        target: /data
-      - type: bind
-        source: ./letsencrypt
-        target: /etc/letsencrypt
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
     environment:
       - TZ=$TZ

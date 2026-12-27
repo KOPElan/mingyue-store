@@ -15,12 +15,8 @@ services:
         published: "6881"
         protocol: udp
     volumes:
-      - type: bind
-        source: ./config
-        target: /config
-      - type: bind
-        source: ${DOWNLOAD_DIR}
-        target: /downloads
+      - ./config:/config
+      - ${DOWNLOAD_DIR}:/downloads
     environment:
       - PUID=$PUID
       - PGID=$PGID

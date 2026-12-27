@@ -9,8 +9,6 @@ services:
         published: "8000"
         protocol: tcp
     volumes:
-      - type: bind
-        source: ./data
-        target: /data
+      - ./data:/data
     environment:
       - TZ=$TZ

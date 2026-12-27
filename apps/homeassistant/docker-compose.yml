@@ -7,8 +7,6 @@ services:
     privileged: true
     network_mode: host
     volumes:
-      - type: bind
-        source: ./config
-        target: /config
+      - ./config:/config
     environment:
       - TZ=$TZ
